@@ -59,11 +59,11 @@ return {
 				capabilities = capabilities,
 			})
 
-			vim.lsp.config("pyright", {
-				-- System Node is v12; pyright 1.1.x needs Node >= 14 and crashes on v12,
-				-- which produced bogus "undefined variable" errors for print/len/etc.
-				-- Use the wrapper that launches pyright with bundled Node 20.
-				cmd = { vim.fn.expand("$HOME") .. "/.local/bin/pyright-langserver-node20", "--stdio" },
+			-- On the Ubuntu VM, system Node is v12 and pyright needs >=14, so a
+			-- Node-20 wrapper is used there. On Windows, Node is already new and
+			-- Mason's pyright-langserver.cmd works directly -- do NOT hardcode the
+			-- VM wrapper path here, otherwise pyright silently fails to attach.
+			local pyright_opts = {
 				capabilities = capabilities,
 				settings = {
 					python = {
@@ -74,7 +74,12 @@ return {
 						},
 					},
 				},
-			})
+			}
+			local node20_wrapper = vim.fn.expand("$HOME") .. "/.local/bin/pyright-langserver-node20"
+			if vim.fn.executable(node20_wrapper) == 1 then
+				pyright_opts.cmd = { node20_wrapper, "--stdio" }
+			end
+			vim.lsp.config("pyright", pyright_opts)
 
 			vim.lsp.config("lua_ls", {
 				capabilities = capabilities,

@@ -12,6 +12,7 @@ vim.opt.rtp:prepend(lazypath)
 --加载基础配置
 require("config.options")
 require("config.keymaps")
+require("config.keys_csi") -- CSI-u fallback for yazi/tmux-launched nvim
 
 -- ============================================================
 -- 光标特效开关：改下面这一行即可（重启 nvim 生效）

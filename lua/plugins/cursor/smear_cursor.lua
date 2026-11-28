@@ -17,8 +17,7 @@ return {
 		legacy_computing_symbols_support = true,
 		hide_target_hack = true,
 	},
-	keys = {
-		{ "<leader>us", "<cmd>SmearCursorToggle<cr>", desc = "开关光标拖尾" }, -- 可选：手动切换
-	},
+	--keys = {
+	--{ "<leader>us", "<cmd>SmearCursorToggle<cr>", desc = "开关光标拖尾" }, -- 可选：手动切换
+	--},
 }
-

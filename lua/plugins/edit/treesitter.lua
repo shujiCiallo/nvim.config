@@ -1,21 +1,30 @@
 return {
 	"nvim-treesitter/nvim-treesitter",
-	branch = "main", -- 关键：强制使用 master 分支
+	branch = "main",
 	build = ":TSUpdate",
 	event = { "BufReadPost", "BufNewFile" },
 	config = function()
-		--安装语言解析器
-		require("nvim-treesitter").install({
+		local langs = {
 			"c", "cpp", "python", "lua",
 			"bash", "json", "yaml", "markdown",
-		})
-		--启用高亮和缩进
+		}
+
+		-- Install in the background. Never block buffer opening on this.
+		pcall(function()
+			require("nvim-treesitter").install(langs)
+		end)
+
+		-- Only start highlighting when the parser is actually available.
+		-- Otherwise nvim throws "Parser could not be created" on every file.
 		vim.api.nvim_create_autocmd("FileType", {
-			pattern = { "c", "cpp", "python", "lua",
-				"bash", "json", "yaml", "markdown" },
-			callback = function()
-				vim.treesitter.start()
-				vim.bo.indentexpr = "v:lua:require'nvim-treesitter'.indentexpr()"
+			pattern = langs,
+			callback = function(args)
+				local lang = args.match
+				local available = pcall(vim.treesitter.language.add, lang)
+				if available then
+					pcall(vim.treesitter.start, args.buf, lang)
+					vim.bo[args.buf].indentexpr = "v:lua:require'nvim-treesitter'.indentexpr()"
+				end
 			end,
 		})
 	end,

@@ -8,7 +8,7 @@ return {
 		ignored_filetypes = { "NvimTree" },
 		-- 光标到达边缘时的行为：'wrap' (循环), 'split' (新建分屏), 'stop' (停止)
 		move = {
-			at_edge = "stop",
+			at_edge = 'wrap',
 		},
 		-- 调整窗口大小时，每次移动的行/列数
 		resize = {
